@@ -1,5 +1,11 @@
 # @turbostarter/cli
 
+## 1.10.2
+
+### Patch Changes
+
+- [#32](https://github.com/turbostarter/cli/pull/32) [`2c086c6`](https://github.com/turbostarter/cli/commit/2c086c6bebef63aa44de0f8299e18fb3bd2b8a05) Thanks [@Bartek532](https://github.com/Bartek532)! - Remove Lemon Squeezy from the web billing providers, since the core kit no longer ships it
+
 ## 1.10.1
 
 ### Patch Changes
