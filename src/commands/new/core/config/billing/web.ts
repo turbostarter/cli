@@ -54,35 +54,6 @@ const getBillingWebProviderConfig = async (
         ],
         { onCancel },
       );
-    case BillingProvider[App.WEB].LEMON_SQUEEZY:
-      return prompts(
-        [
-          {
-            type: "text",
-            name: coreEnv.billing[App.WEB]["lemon-squeezy"].storeId,
-            message: "Enter your Lemon Squeezy store ID",
-            initial:
-              configuredEnv[coreEnv.billing[App.WEB]["lemon-squeezy"].storeId],
-          },
-          {
-            type: "text",
-            name: coreEnv.billing[App.WEB]["lemon-squeezy"].apiKey,
-            message: "Enter your Lemon Squeezy API key",
-            initial:
-              configuredEnv[coreEnv.billing[App.WEB]["lemon-squeezy"].apiKey],
-          },
-          {
-            type: "text",
-            name: coreEnv.billing[App.WEB]["lemon-squeezy"].signingSecret,
-            message: "Enter your Lemon Squeezy signing secret",
-            initial:
-              configuredEnv[
-                coreEnv.billing[App.WEB]["lemon-squeezy"].signingSecret
-              ],
-          },
-        ],
-        { onCancel },
-      );
     case BillingProvider[App.WEB].POLAR:
       return prompts(
         [

@@ -33,7 +33,6 @@ export const App = {
 export const BillingProvider = {
   [App.WEB]: {
     STRIPE: "stripe",
-    LEMON_SQUEEZY: "lemon-squeezy",
     POLAR: "polar",
     DODO_PAYMENTS: "dodo-payments",
   },
@@ -134,11 +133,6 @@ export const coreEnv = {
       [BillingProvider[App.WEB].STRIPE]: {
         secretKey: "STRIPE_SECRET_KEY",
         webhookSecret: "STRIPE_WEBHOOK_SECRET",
-      },
-      [BillingProvider[App.WEB].LEMON_SQUEEZY]: {
-        apiKey: "LEMON_SQUEEZY_API_KEY",
-        signingSecret: "LEMON_SQUEEZY_SIGNING_SECRET",
-        storeId: "LEMON_SQUEEZY_STORE_ID",
       },
       [BillingProvider[App.WEB].POLAR]: {
         accessToken: "POLAR_ACCESS_TOKEN",
@@ -339,9 +333,6 @@ export const envInPaths = {
     coreEnv.storage.s3.secretAccessKey,
     coreEnv.billing[App.WEB].stripe.secretKey,
     coreEnv.billing[App.WEB].stripe.webhookSecret,
-    coreEnv.billing[App.WEB]["lemon-squeezy"].apiKey,
-    coreEnv.billing[App.WEB]["lemon-squeezy"].signingSecret,
-    coreEnv.billing[App.WEB]["lemon-squeezy"].storeId,
     coreEnv.billing[App.WEB].polar.accessToken,
     coreEnv.billing[App.WEB].polar.webhookSecret,
     coreEnv.billing[App.WEB].polar.organizationSlug,
