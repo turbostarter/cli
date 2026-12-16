@@ -201,11 +201,18 @@ const isWithinTurboStarterProject = async (
     }
   };
 
-  const isEdge = (
+  // Edge projects created before the cf CLI migration still use wrangler.jsonc.
+  const [hasPackage, hasServer, hasCloudflareConfig, hasWranglerConfig] =
     await Promise.all(
-      ["package.json", "wrangler.jsonc", "src/server.ts"].map(exists),
-    )
-  ).every(Boolean);
+      [
+        "package.json",
+        "src/server.ts",
+        "cloudflare.config.ts",
+        "wrangler.jsonc",
+      ].map(exists),
+    );
+  const isEdge =
+    hasPackage && hasServer && (hasCloudflareConfig || hasWranglerConfig);
   if (isEdge) return { valid: true, kit: Kit.EDGE };
 
   const requiredMarkers = [

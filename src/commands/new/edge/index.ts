@@ -13,10 +13,10 @@ import {
   setEnvironmentVariablesInPaths,
 } from "../common";
 
+import { configureCloudflare } from "./cloudflare";
 import { prepareLocalD1 } from "./database";
 import { prepareEnvironment } from "./environment";
 import { configureProviders } from "./providers";
-import { configureWrangler } from "./wrangler";
 
 import type { NewProject } from "../common";
 
@@ -37,18 +37,18 @@ export const initializeEdgeProject = async (project: NewProject) => {
     await setEnvironmentVariablesInPaths(projectDir, config.env, envInPaths);
   }
 
-  const wranglerConfigured = await configureWrangler(project, projectDir, {
+  const cloudflareConfigured = await configureCloudflare(project, projectDir, {
     [edgeEnv.productName]: project.projectName,
     [edgeEnv.contactEmail]: "hello@example.com",
     [edgeEnv.emailFrom]: `noreply@example.com`,
     ...(config?.env ?? {}),
   });
   await installDependencies(projectDir);
-  if (wranglerConfigured) {
+  if (cloudflareConfigured) {
     await prepareLocalD1(projectDir);
   } else {
     logger.info(
-      "Local D1 setup skipped. Review wrangler.jsonc, then run pnpm db:setup in your project.",
+      "Local D1 setup skipped. Review cloudflare.config.ts, then run pnpm db:setup in your project.",
     );
   }
   await configureGit(projectDir);
