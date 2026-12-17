@@ -63,7 +63,7 @@ What it does:
 
 - **Core Kit:** Choose web, mobile, or extension apps and optionally configure its providers. Web is required.
 - **AI Kit:** Choose web with optional mobile, then optionally configure the database, AI providers, tools, voice, and storage. Local Postgres is started and migrated when selected.
-- **Edge Kit:** Create the single Cloudflare app with all its existing Wrangler bindings and a local D1 database. The CLI sets the project name and local environment values in `wrangler.jsonc`, and replaces template production resource IDs. Because AI and Flagship remain remote bindings, `pnpm dev` needs Cloudflare credentials and your own Flagship app ID.
+- **Edge Kit:** Create the single Cloudflare app with all its existing bindings and a local D1 database. The CLI sets the project name and local environment values in `cloudflare.config.ts`, replaces template production resource IDs (including the D1 ID used by `pnpm db:migrate`), and clears the demo custom domain. Because AI and Flagship remain remote bindings, `pnpm dev` needs Cloudflare credentials (`pnpm exec cf auth login`) and your own Flagship app ID.
 - For every kit, the CLI clones its repository, prepares local environment files, installs dependencies, and points `upstream` at the selected kit.
 
 ### Managing existing project
