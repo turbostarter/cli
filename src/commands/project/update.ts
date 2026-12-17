@@ -201,7 +201,6 @@ const isWithinTurboStarterProject = async (
     }
   };
 
-  // Edge projects created before the cf CLI migration still use wrangler.jsonc.
   const [hasPackage, hasServer, hasCloudflareConfig, hasWranglerConfig] =
     await Promise.all(
       [

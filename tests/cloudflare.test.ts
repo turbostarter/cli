@@ -15,7 +15,6 @@ const project = {
 
 const TEMPLATE_DATABASE_ID = "4d6ce88e-5aaf-46e5-88fd-592dab4b6b8d";
 
-// Mirrors cloudflare.config.ts from turbostarter/edge.
 const config = `import { bindings, defineConfig, triggers } from "cf/config";
 
 export const D1_DATABASE_ID = "${TEMPLATE_DATABASE_ID}";
@@ -119,18 +118,13 @@ void test("configures the Edge cloudflare.config.ts for a new local project", ()
       GOOGLE_CLIENT_SECRET: "never-written-to-config",
     });
     assert.equal(configured, true);
-
     const updated = await read(cwd, "cloudflare.config.ts");
-
-    // Untouched structure and comments.
     assert.match(updated, /\/\/ Keep this production note\./);
     assert.match(updated, /compatibilityDate: COMPATIBILITY_DATE/);
     assert.match(updated, /id: D1_DATABASE_ID/);
     assert.match(updated, /BETTER_AUTH_URL: bindings\.secret\(\)/);
     assert.match(updated, /EMAIL_FROM: bindings\.secret\(\)/);
     assert.doesNotMatch(updated, /never-written-to-config/);
-
-    // Worker identity and demo resources replaced.
     assert.match(updated, /name: "example-app",\n\s+compatibilityDate/);
     assert.match(updated, /domains: \[\]/);
     assert.match(updated, /triggers\.queue\(\{ name: "example-app-jobs" \}\)/);
@@ -146,8 +140,6 @@ void test("configures the Edge cloudflare.config.ts for a new local project", ()
     assert.doesNotMatch(updated, /edge\.turbostarter\.dev|edge-production/);
     assert.doesNotMatch(updated, /65b4b65801134a9798aba3ea8cc04c1a/);
     assert.doesNotMatch(updated, /316a1aeb-9613-4a48-8881-eb2dfc321a5d/);
-
-    // Local values and provider answers.
     assert.match(
       updated,
       /BETTER_AUTH_URL: bindings\.text\("http:\/\/localhost:3000"\)/,
@@ -173,8 +165,6 @@ void test("configures the Edge cloudflare.config.ts for a new local project", ()
     );
     assert.match(updated, /VITE_CF_WEB_ANALYTICS_TOKEN: bindings\.text\(""\)/);
     assert.match(updated, /allowedSenderAddresses: \["noreply@example\.com"\]/);
-
-    // The D1 ID moved, and package scripts follow it.
     const databaseId = /D1_DATABASE_ID = "([^"]+)"/.exec(updated)?.[1];
     assert.ok(databaseId);
     assert.notEqual(databaseId, TEMPLATE_DATABASE_ID);
