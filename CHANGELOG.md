@@ -1,5 +1,11 @@
 # @turbostarter/cli
 
+## 1.10.3
+
+### Patch Changes
+
+- [#34](https://github.com/turbostarter/cli/pull/34) [`74b2450`](https://github.com/turbostarter/cli/commit/74b2450ec1eee0e37909391c0382f86d666cc825) Thanks [@Bartek532](https://github.com/Bartek532)! - Configure Edge Kit through `cloudflare.config.ts` (the `cf` CLI replaced Wrangler).
+
 ## 1.10.2
 
 ### Patch Changes
