@@ -166,6 +166,25 @@ const getBillingWebProviderConfig = async (
         ],
         { onCancel },
       );
+    case BillingProvider[App.WEB].AUTUMN:
+      return prompts(
+        [
+          {
+            type: "text",
+            name: coreEnv.billing[App.WEB].autumn.secretKey,
+            message: "Enter your Autumn secret key",
+            initial: configuredEnv[coreEnv.billing[App.WEB].autumn.secretKey],
+          },
+          {
+            type: "text",
+            name: coreEnv.billing[App.WEB].autumn.webhookSecret,
+            message: "Enter your Autumn webhook secret",
+            initial:
+              configuredEnv[coreEnv.billing[App.WEB].autumn.webhookSecret],
+          },
+        ],
+        { onCancel },
+      );
   }
 };
 

@@ -36,6 +36,7 @@ export const BillingProvider = {
     POLAR: "polar",
     DODO_PAYMENTS: "dodo-payments",
     CREEM: "creem",
+    AUTUMN: "autumn",
   },
   [App.MOBILE]: {
     REVENUECAT: "revenuecat",
@@ -149,6 +150,10 @@ export const coreEnv = {
         apiKey: "CREEM_API_KEY",
         webhookSecret: "CREEM_WEBHOOK_SECRET",
         environment: "CREEM_ENVIRONMENT",
+      },
+      [BillingProvider[App.WEB].AUTUMN]: {
+        secretKey: "AUTUMN_SECRET_KEY",
+        webhookSecret: "AUTUMN_WEBHOOK_SECRET",
       },
     },
     [App.MOBILE]: {
@@ -348,6 +353,8 @@ export const envInPaths = {
     coreEnv.billing[App.WEB].creem.apiKey,
     coreEnv.billing[App.WEB].creem.webhookSecret,
     coreEnv.billing[App.WEB].creem.environment,
+    coreEnv.billing[App.WEB].autumn.secretKey,
+    coreEnv.billing[App.WEB].autumn.webhookSecret,
     coreEnv.billing[App.MOBILE].revenuecat.webhookSecret,
     coreEnv.billing[App.MOBILE].revenuecat.apiKey,
     coreEnv.billing[App.MOBILE].superwall.webhookSecret,
