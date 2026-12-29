@@ -1,5 +1,11 @@
 # @turbostarter/cli
 
+## 1.11.0
+
+### Minor Changes
+
+- [#36](https://github.com/turbostarter/cli/pull/36) [`97b3dfc`](https://github.com/turbostarter/cli/commit/97b3dfc501f2f763625b4d4141f40f81a6baaa9b) Thanks [@Bartek532](https://github.com/Bartek532)! - Add Autumn as a web billing provider for Core Kit projects
+
 ## 1.10.3
 
 ### Patch Changes
