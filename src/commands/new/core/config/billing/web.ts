@@ -11,6 +11,11 @@ const DodoPaymentsEnvironment = {
   LIVE_MODE: "live_mode",
 } as const;
 
+const CreemEnvironment = {
+  TEST: "test",
+  PROD: "prod",
+} as const;
+
 const getBillingWebProvider = async (): Promise<{
   provider: BillingProviderType[typeof App.WEB];
 }> => {
@@ -121,6 +126,42 @@ const getBillingWebProviderConfig = async (
 
               return index >= 0 ? index : 0;
             })(),
+          },
+        ],
+        { onCancel },
+      );
+    case BillingProvider[App.WEB].CREEM:
+      return prompts(
+        [
+          {
+            type: "text",
+            name: coreEnv.billing[App.WEB].creem.apiKey,
+            message: "Enter your Creem API key",
+            initial: configuredEnv[coreEnv.billing[App.WEB].creem.apiKey],
+          },
+          {
+            type: "text",
+            name: coreEnv.billing[App.WEB].creem.webhookSecret,
+            message: "Enter your Creem webhook secret",
+            initial:
+              configuredEnv[coreEnv.billing[App.WEB].creem.webhookSecret],
+          },
+          {
+            type: "select",
+            name: coreEnv.billing[App.WEB].creem.environment,
+            message: "Select your Creem environment",
+            choices: Object.values(CreemEnvironment).map((environment) => ({
+              title: getLabel(environment),
+              value: environment,
+            })),
+            initial: Math.max(
+              Object.values(CreemEnvironment).findIndex(
+                (environment) =>
+                  environment ===
+                  configuredEnv[coreEnv.billing[App.WEB].creem.environment],
+              ),
+              0,
+            ),
           },
         ],
         { onCancel },
