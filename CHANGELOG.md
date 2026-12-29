@@ -1,5 +1,11 @@
 # @turbostarter/cli
 
+## 1.12.0
+
+### Minor Changes
+
+- [#37](https://github.com/turbostarter/cli/pull/37) [`445ed03`](https://github.com/turbostarter/cli/commit/445ed03b03f654a8df7a315f6eb6edd7b32f0039) Thanks [@Bartek532](https://github.com/Bartek532)! - Add Creem to the web billing providers
+
 ## 1.11.0
 
 ### Minor Changes
